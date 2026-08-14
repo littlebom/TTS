@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            background-color: #00ff00 !important; /* Chroma key green */
+            background-image: none !important;
+        }
+
+        .lang-selector-wrapper {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background: rgba(20, 30, 50, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 6px 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .lang-selector-wrapper:hover {
+            background: rgba(20, 30, 50, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+        }
+
+        .lang-selector-icon {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+            pointer-events: none;
+        }
+
+        .premium-select {
+            background: transparent;
+            color: #ffffff;
+            border: none;
+            font-family: 'Inter', 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            padding: 4px 20px 4px 0; /* right padding for custom arrow */
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right center;
+        }
+
+        .premium-select option {
+            background: #0F2D4D;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div id="subtitle-container" class="subtitle-container">
+        <div class="subtitle-content">
+            <div id="source-text" class="source-text">Waiting for speech...</div>
+            <div id="translated-text" class="translated-text">...</div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="display.js"></script>
+</body>
+</html>

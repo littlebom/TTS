@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Speech-to-Text & Translation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Control Panel -->
+    <div id="control-panel" class="control-panel">
+        <div class="header">
+            <h1>Live Translation</h1>
+            <p>Real-time speech-to-text & subtitles</p>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="mic-select">Microphone</label>
+                <select id="mic-select">
+                    <option value="">Default Microphone</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="mode-select">Translation Mode (เลือกโหมดการแปล)</label>
+                <select id="mode-select">
+                    <option value="th-en">Thai -> English</option>
+                    <option value="en-th">English -> Thai</option>
+                </select>
+            </div>
+
+            <div class="actions">
+                <button id="start-btn" class="btn primary">Start Live Subtitles</button>
+                <button id="fullscreen-btn" class="btn secondary">Fullscreen</button>
+            </div>
+        </div>
+        
+        <div class="status-indicator">
+            <span class="dot"></span>
+            <span id="status-text">Ready to start</span>
+        </div>
+    </div>
+
+    <!-- Subtitle Overlay -->
+    <div id="subtitle-container" class="subtitle-container hidden">
+        <div class="subtitle-content">
+            <div id="source-text" class="source-text">...</div>
+            <div id="translated-text" class="translated-text">Waiting for speech...</div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Replaced with a freshly signed token by the authenticated /admin route -->
+    <script>window.ADMIN_TOKEN = "{{ADMIN_TOKEN}}";</script>
+    <script src="app.js"></script>
+</body>
+</html>

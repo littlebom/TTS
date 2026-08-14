@@ -1,0 +1,9 @@
+node_modules/
+
+# Secrets — never commit
+.env
+google-key.json
+*-key.json
+*.pem
+
+.DS_Store
